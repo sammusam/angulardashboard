@@ -1,0 +1,57 @@
+<div class="register-container">
+  <div class="register-card">
+    <h2>Create Account</h2>
+    <p class="subtitle">Register to get started</p>
+
+    <form>
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter your full name"
+        [(ngModel)]="user.fullName" name="fullName" />
+
+      <label>Email</label>
+      <input type="email" placeholder="Enter your email"
+        [(ngModel)]="user.email" name="email" />
+
+      <label>Password</label>
+      <input type="password" placeholder="Enter password"
+        [(ngModel)]="user.password" name="password" />
+
+      <label>Confirm Password</label>
+      <input type="password" placeholder="Confirm password"
+        [(ngModel)]="user.confirmPassword" name="confirmPassword" />
+
+      <label>Gender</label>
+      <select [(ngModel)]="user.gender" name="gender">
+        <option value="">Select</option>
+        <option>Female</option>
+        <option>Male</option>
+        <option>Other</option>
+      </select>
+
+      <!-- ✅ CAPTCHA (ONLY ADDITION) -->
+      <label>Captcha</label>
+      <div class="captcha-wrapper">
+        <div class="captcha-text">{{ captchaText }}</div>
+        <button type="button" class="captcha-refresh"
+          (click)="generateCaptcha()">↻</button>
+      </div>
+
+      <input type="text" placeholder="Enter captcha"
+        [(ngModel)]="captchaInput" name="captchaInput" />
+
+      <!-- Checkbox -->
+      <div class="checkbox-row">
+        <input type="checkbox" [(ngModel)]="user.agree" name="agree" />
+        <label>I agree to the Terms & Conditions</label>
+      </div>
+
+
+      <button type="button" (click)="register()">Register</button>
+
+      <p class="login-link">
+        Already have an account?
+        <a routerLink="/login">Login</a>
+      </p>
+    </form>
+  </div>
+</div>

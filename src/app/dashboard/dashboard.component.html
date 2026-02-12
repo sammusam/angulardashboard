@@ -1,0 +1,94 @@
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>MyApp</h2>
+    <ul>
+      <li class="active">Dashboard</li>
+      <li>Users</li>
+      <li>Reports</li>
+      <li>Settings</li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- Top Navbar -->
+    <div class="topbar">
+      <h3>Dashboard Overview</h3>
+
+      <div class="profile-section">
+        <img src="https://i.pravatar.cc/40" class="profile-img">
+        <span>Admin</span>
+        <button class="logout-btn" (click)="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="cards">
+      <div class="card">
+        <h4>Total Users</h4>
+        <p>{{ users.length }}</p>
+      </div>
+
+      <div class="card">
+        <h4>Active Users</h4>
+        <p>{{ users.length }}</p>
+      </div>
+
+      <div class="card">
+        <h4>Revenue</h4>
+        <p>₹ 45,000</p>
+      </div>
+    </div>
+
+    <!-- CRUD Section -->
+    <div class="crud-section">
+
+      <h3>User Management</h3>
+
+      <form (submit)="addUser(); $event.preventDefault()">
+        <input type="text" [(ngModel)]="newUser.name" name="name" placeholder="Enter Name" required>
+        <input type="email" [(ngModel)]="newUser.email" name="email" placeholder="Enter Email" required>
+        <button type="submit">Add User</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let user of users; let i = index">
+            <td>{{ i + 1 }}</td>
+
+            <td>
+              <span *ngIf="!user.editMode">{{ user.name }}</span>
+              <input *ngIf="user.editMode" [(ngModel)]="user.name">
+            </td>
+
+            <td>
+              <span *ngIf="!user.editMode">{{ user.email }}</span>
+              <input *ngIf="user.editMode" [(ngModel)]="user.email">
+            </td>
+
+            <td>
+              <button *ngIf="!user.editMode" (click)="user.editMode = true">Edit</button>
+              <button *ngIf="user.editMode" (click)="user.editMode = false">Save</button>
+              <button (click)="deleteUser(i)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
